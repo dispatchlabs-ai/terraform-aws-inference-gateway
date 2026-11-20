@@ -113,3 +113,12 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+
+variable "alb_access_logs" {
+  description = "Optional ALB access log destination. The caller owns the S3 bucket and its log delivery policy."
+  type = object({
+    bucket = string
+    prefix = optional(string, "")
+  })
+  default = null
+}

@@ -128,7 +128,15 @@ resource "aws_lb" "gateway" {
   subnets                    = var.subnet_ids
   idle_timeout               = 3600
   drop_invalid_header_fields = true
-  tags                       = var.tags
+  dynamic "access_logs" {
+    for_each = var.alb_access_logs == null ? [] : [var.alb_access_logs]
+    content {
+      enabled = true
+      bucket  = access_logs.value.bucket
+      prefix  = access_logs.value.prefix
+    }
+  }
+  tags = var.tags
 }
 resource "aws_lb_target_group" "gateway" {
   name                 = var.name

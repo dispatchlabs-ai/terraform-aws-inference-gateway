@@ -72,3 +72,14 @@ run "distributed_is_paused_and_uses_readiness" {
     error_message = "ECS must register and deregister targets only in this gateway's two target groups."
   }
 }
+
+run "alb_access_logs_use_caller_destination" {
+  command = plan
+  variables {
+    alb_access_logs = { bucket = "example-access-logs", prefix = "gateway" }
+  }
+  assert {
+    condition     = one(aws_lb.gateway.access_logs).enabled && one(aws_lb.gateway.access_logs).bucket == "example-access-logs" && one(aws_lb.gateway.access_logs).prefix == "gateway"
+    error_message = "The gateway ALB must deliver access logs to the caller's S3 destination."
+  }
+}

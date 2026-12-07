@@ -122,3 +122,9 @@ variable "alb_access_logs" {
   })
   default = null
 }
+
+variable "alb_ssl_policy" {
+  description = "ELBv2 SSL security policy for the gateway HTTPS listener. Defaults to the AWS post-quantum hybrid TLS 1.3/1.2 policy."
+  type        = string
+  default     = "ELBSecurityPolicy-TLS13-1-2-PQ-2025-09"
+}

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Security
+
+- Upgrade the default HTTPS ALB listener `ssl_policy` from
+  `ELBSecurityPolicy-TLS13-1-2-2021-06` to
+  `ELBSecurityPolicy-TLS13-1-2-PQ-2025-09` (post-quantum hybrid `X25519MLKEM768`
+  with TLS 1.2 compatibility) and expose it via `var.alb_ssl_policy`.
+
 - Observe healthy targets from the current production listener every minute.
   Blue/green cutovers and rollbacks no longer leave the alarm on an empty group;
   healthy standby targets cannot hide a failing serving group.

@@ -39,6 +39,10 @@ run "legacy_default_is_unchanged" {
     condition     = aws_lb_target_group.gateway.health_check[0].path == "/healthz"
     error_message = "Legacy readiness cannot be silently replaced."
   }
+  assert {
+    condition     = aws_lb_listener.https.ssl_policy == "ELBSecurityPolicy-TLS13-1-2-PQ-2025-09"
+    error_message = "HTTPS listener must default to the AWS post-quantum TLS 1.3/1.2 policy."
+  }
 }
 
 run "distributed_is_paused_and_uses_readiness" {
